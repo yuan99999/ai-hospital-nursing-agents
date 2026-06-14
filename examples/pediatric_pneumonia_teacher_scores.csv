@@ -1,0 +1,4 @@
+learner_id,total_score,diagnosis_coverage,priority_reasoning,evidence_support,intervention_plan,evaluation_safety,teacher_comment
+learner-002-strong,90,24,19,12,20,15,整体优秀，证据支持可更贴近病例原文。
+learner-001-partial,68,19,18,10,13,8,首优正确，但遗漏活动耐受性降低，评价闭环不足。
+learner-003-weak,20,8,2,3,4,3,首优排序错误，证据、措施和复评均需加强。

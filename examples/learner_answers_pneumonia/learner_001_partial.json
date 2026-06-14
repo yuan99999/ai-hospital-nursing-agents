@@ -1,0 +1,25 @@
+{
+  "learner_id": "learner-001-partial",
+  "case_id": "demo-pediatric-pneumonia",
+  "answer_source": "simulated_learner_answer",
+  "answers": [
+    {
+      "diagnosis": "气体交换受损",
+      "priority_rank": 1,
+      "evidence": ["SpO2 92%", "气促", "呼吸频率34次/分"],
+      "related_or_risk_factors": ["肺部感染"],
+      "goals": ["患儿氧饱和度维持在95%以上"],
+      "interventions": ["持续监测SpO2和呼吸频率", "遵医嘱给予氧疗"],
+      "evaluation": ["观察SpO2是否改善"]
+    },
+    {
+      "diagnosis": "体温过高",
+      "priority_rank": 2,
+      "evidence": ["体温39.1℃", "发热3天"],
+      "related_or_risk_factors": ["感染"],
+      "goals": ["体温逐步下降"],
+      "interventions": ["监测体温", "遵医嘱退热处理"],
+      "evaluation": []
+    }
+  ]
+}

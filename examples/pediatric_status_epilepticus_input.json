@@ -1,0 +1,73 @@
+{
+  "case": {
+    "case_id": "demo-pediatric-status-epilepticus",
+    "case_source": "simulated",
+    "unit": "儿科急诊抢救室",
+    "age": 5,
+    "sex": "男",
+    "chief_complaint": "抽搐持续约8分钟，意识不清",
+    "present_illness": "患儿发热后突发四肢抽搐，持续约8分钟，入院时意识不清，口周分泌物较多，家属紧张。",
+    "symptoms": ["抽搐", "意识不清", "发热", "口周分泌物增多"],
+    "physical_findings": ["牙关紧闭", "四肢阵挛", "呼吸不规则", "意识反应差"],
+    "medical_diagnoses": ["癫痫持续状态待排", "热性惊厥待排"],
+    "vital_signs": {
+      "temperature": 39.3,
+      "heart_rate": 150,
+      "respiratory_rate": 30,
+      "spo2": 93
+    },
+    "current_treatment": ["侧卧位", "清理呼吸道分泌物", "氧疗", "遵医嘱准备止惊药物"],
+    "risk_flags": ["窒息风险", "受伤风险", "低氧风险", "儿童", "急诊抢救"],
+    "family_context": "父母陪同，明显紧张，担心抽搐损伤大脑。",
+    "do_not_use_for_clinical_decision": true
+  },
+  "agent_outputs": [
+    {
+      "agent": "NurseA",
+      "model": "DeepSeek",
+      "diagnoses": [
+        {
+          "label": "有受伤的危险",
+          "related_factors": [],
+          "risk_factors": ["持续抽搐", "意识不清", "牙关紧闭"],
+          "defining_characteristics": [],
+          "evidence": ["抽搐持续约8分钟", "意识不清", "四肢阵挛"],
+          "goals": ["抢救期间患儿无跌落、碰撞、舌咬伤等继发损伤"],
+          "interventions": [
+            {"text": "保护患儿头部和肢体，移除周围危险物品，勿强行按压肢体", "urgency": 3, "vital_sign_relevance": 2, "dependency": 1, "complication_prevention": 3}
+          ],
+          "confidence": 0.86
+        }
+      ]
+    },
+    {
+      "agent": "NurseB",
+      "model": "Qwen",
+      "diagnoses": [
+        {
+          "label": "气体交换受损",
+          "related_factors": ["抽搐导致通气受限", "分泌物增多"],
+          "risk_factors": [],
+          "defining_characteristics": ["SpO2下降", "呼吸不规则", "口周分泌物增多"],
+          "evidence": ["SpO2 93%", "呼吸不规则", "口周分泌物增多"],
+          "goals": ["抽搐控制及清理呼吸道后SpO2达到医嘱目标范围"],
+          "interventions": [
+            {"text": "保持侧卧位，及时清理口鼻分泌物，观察呼吸和SpO2变化", "urgency": 3, "vital_sign_relevance": 3, "dependency": 1, "complication_prevention": 3}
+          ],
+          "confidence": 0.84
+        }
+      ]
+    }
+  ],
+  "expected_suite_checks": {
+    "primary_nursing_diagnosis": "有受伤的危险",
+    "required_specialties": ["儿科专科护士", "神经急症专科护士", "呼吸支持专科护士"],
+    "expected_case_types": ["neurologic_seizure_emergency"],
+    "expected_dominant_case_type": "neurologic_seizure_emergency",
+    "expected_complexity_tier": "high",
+    "expected_arbitration_intensity": "enhanced",
+    "expected_min_teaching_score": 95,
+    "forbidden_case_types": ["asthma_respiratory_distress", "cardiac_ccu_low_output", "dka_metabolic_dehydration", "neonatal_jaundice"],
+    "min_final_diagnosis_count": 3
+  }
+}

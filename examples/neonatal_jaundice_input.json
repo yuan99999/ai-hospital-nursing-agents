@@ -1,0 +1,78 @@
+{
+  "case": {
+    "case_id": "demo-neonatal-jaundice",
+    "case_source": "simulated",
+    "unit": "新生儿病房",
+    "age": 0.03,
+    "age_description": "出生第3天",
+    "sex": "女",
+    "chief_complaint": "皮肤巩膜黄染加重1天",
+    "present_illness": "足月儿，出生第3天出现皮肤巩膜黄染，近1天加重，吃奶稍差，准备蓝光治疗。",
+    "symptoms": ["皮肤黄染", "巩膜黄染", "吃奶稍差", "嗜睡倾向"],
+    "physical_findings": ["躯干及面部黄染", "吸吮稍弱", "反应稍差"],
+    "medical_diagnoses": ["新生儿高胆红素血症"],
+    "vital_signs": {
+      "temperature": 36.6,
+      "heart_rate": 138,
+      "respiratory_rate": 44,
+      "spo2": 98
+    },
+    "laboratory_results": {
+      "total_bilirubin_umol_l": 285,
+      "direct_bilirubin_umol_l": 12
+    },
+    "current_treatment": ["蓝光治疗准备", "监测体温", "加强喂养评估", "记录大小便"],
+    "risk_flags": ["胆红素脑病风险", "喂养不足风险", "新生儿"],
+    "family_context": "母亲担心蓝光治疗是否会伤害眼睛。",
+    "do_not_use_for_clinical_decision": true
+  },
+  "agent_outputs": [
+    {
+      "agent": "NurseA",
+      "model": "DeepSeek",
+      "diagnoses": [
+        {
+          "label": "新生儿黄疸",
+          "related_factors": ["胆红素水平升高"],
+          "risk_factors": [],
+          "defining_characteristics": ["皮肤巩膜黄染", "总胆红素升高"],
+          "evidence": ["总胆红素285 μmol/L", "躯干及面部黄染"],
+          "goals": ["蓝光治疗期间胆红素水平按医嘱复查，黄疸不继续明显加重"],
+          "interventions": [
+            {"text": "按蓝光治疗护理规范保护眼部和会阴，监测体温、皮肤和水分状态", "urgency": 2, "vital_sign_relevance": 2, "dependency": 1, "complication_prevention": 3}
+          ],
+          "confidence": 0.84
+        }
+      ]
+    },
+    {
+      "agent": "NurseB",
+      "model": "Qwen",
+      "diagnoses": [
+        {
+          "label": "营养失衡：低于机体需要量",
+          "related_factors": ["吸吮稍弱", "吃奶稍差"],
+          "risk_factors": [],
+          "defining_characteristics": ["吃奶稍差", "喂养不足风险"],
+          "evidence": ["吃奶稍差", "吸吮稍弱"],
+          "goals": ["24小时内喂养量和大小便记录完整，无脱水表现加重"],
+          "interventions": [
+            {"text": "评估吸吮、喂养量、大小便次数和体重变化", "urgency": 2, "vital_sign_relevance": 1, "dependency": 1, "complication_prevention": 2}
+          ],
+          "confidence": 0.78
+        }
+      ]
+    }
+  ],
+  "expected_suite_checks": {
+    "primary_nursing_diagnosis": "新生儿黄疸",
+    "required_specialties": ["新生儿专科护士", "营养/喂养专科护士", "心理/家庭教育护士"],
+    "expected_case_types": ["neonatal_jaundice"],
+    "expected_dominant_case_type": "neonatal_jaundice",
+    "expected_complexity_tier": "moderate",
+    "expected_arbitration_intensity": "standard",
+    "expected_min_teaching_score": 95,
+    "forbidden_case_types": ["asthma_respiratory_distress", "cardiac_ccu_low_output", "dka_metabolic_dehydration", "infection_fever", "neurologic_seizure_emergency", "respiratory_oxygenation_risk"],
+    "min_final_diagnosis_count": 3
+  }
+}

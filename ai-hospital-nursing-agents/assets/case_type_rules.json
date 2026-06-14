@@ -1,0 +1,92 @@
+{
+  "version": "2026-06-08-v1",
+  "description": "AI医院护理多Agent病例类型识别规则。公开规则表仅包含病例触发词、优先规则和建议专科Agent，不包含NANDA-I全量目录。",
+  "source": "public_skill_configuration",
+  "rules": [
+    {
+      "type_id": "neonatal_jaundice",
+      "label": "新生儿黄疸型",
+      "dominance_rank": 10,
+      "keywords": ["新生儿", "出生第", "黄疸", "胆红素", "蓝光", "高胆红素", "胆红素脑病"],
+      "recommended_primary_nursing_diagnosis": "新生儿黄疸",
+      "required_specialties": ["新生儿专科护士", "营养/喂养专科护士", "心理/家庭教育护士"],
+      "priority_rule": "优先控制胆红素相关风险、蓝光治疗安全和胆红素脑病警示信号。",
+      "confidence": 0.92
+    },
+    {
+      "type_id": "dka_metabolic_dehydration",
+      "label": "DKA代谢脱水型",
+      "dominance_rank": 20,
+      "keywords": ["糖尿病酮症酸中毒", "DKA", "高血糖", "血糖", "尿酮", "酮症", "酸中毒", "胰岛素", "脱水", "多饮", "多尿", "低钾", "脑水肿"],
+      "recommended_primary_nursing_diagnosis": "体液不足",
+      "required_specialties": ["儿科专科护士", "内分泌/代谢专科护士", "液体管理专科护士", "用药安全专科护士"],
+      "priority_rule": "优先稳定容量状态，同时联动血糖、电解质、酸中毒和脑水肿风险复核。",
+      "confidence": 0.91
+    },
+    {
+      "type_id": "neurologic_seizure_emergency",
+      "label": "神经急症抽搐型",
+      "dominance_rank": 30,
+      "keywords": ["抽搐", "癫痫", "惊厥", "止惊", "意识不清", "牙关紧闭", "阵挛", "受伤风险", "窒息"],
+      "recommended_primary_nursing_diagnosis": "有受伤的危险",
+      "required_specialties": ["儿科专科护士", "神经急症专科护士", "呼吸支持专科护士", "用药安全专科护士"],
+      "priority_rule": "优先防止跌落、碰撞、舌咬伤、误吸等继发损伤，并同步复核气道和止惊药物安全。",
+      "confidence": 0.9
+    },
+    {
+      "type_id": "cardiac_ccu_low_output",
+      "label": "心血管/CCU低心排型",
+      "dominance_rank": 40,
+      "keywords": ["CCU", "心肌炎", "心功能", "心律", "室早", "室速", "低血压", "心输出量", "血管活性", "米力农", "乳酸", "尿量减少"],
+      "recommended_primary_nursing_diagnosis": "有心输出量减少的危险",
+      "required_specialties": ["儿科专科护士", "心血管/CCU专科护士", "呼吸支持专科护士", "液体管理专科护士", "用药安全专科护士"],
+      "priority_rule": "优先处理循环灌注、低心排、恶性心律失常和休克风险。",
+      "confidence": 0.93
+    },
+    {
+      "type_id": "asthma_respiratory_distress",
+      "label": "哮喘急性发作型",
+      "dominance_rank": 50,
+      "keywords": ["哮喘", "喘息", "支气管痉挛", "支气管舒张剂", "雾化", "三凹征", "哮鸣", "呼气相延长"],
+      "recommended_primary_nursing_diagnosis": "气体交换受损",
+      "required_specialties": ["儿科专科护士", "呼吸支持专科护士", "用药安全专科护士"],
+      "priority_rule": "优先改善氧合、呼吸功和支气管痉挛，并记录雾化/激素治疗反应。",
+      "confidence": 0.88
+    },
+    {
+      "type_id": "respiratory_oxygenation_risk",
+      "label": "呼吸氧合风险型",
+      "dominance_rank": 60,
+      "keywords": ["低氧", "低氧血症", "发绀", "三凹征", "气促", "湿啰音", "呼吸不规则", "分泌物增多"],
+      "vital_thresholds": [
+        {"key": "spo2", "operator": "<", "value": 95, "signal": "SpO2<95%"}
+      ],
+      "excluded_if_detected": ["asthma_respiratory_distress"],
+      "recommended_primary_nursing_diagnosis": "气体交换受损",
+      "required_specialties": ["儿科专科护士", "呼吸支持专科护士"],
+      "priority_rule": "优先处理低氧、呼吸费力和呼吸支持升级触发点。",
+      "confidence": 0.84
+    },
+    {
+      "type_id": "infection_fever",
+      "label": "感染/发热型",
+      "dominance_rank": 70,
+      "keywords": ["发热", "感染", "肺炎", "CRP"],
+      "recommended_primary_nursing_diagnosis": "体温过高",
+      "required_specialties": ["儿科专科护士", "感染/发热管理专科护士"],
+      "priority_rule": "优先复评感染进展、体温趋势和伴随氧合/循环变化。",
+      "confidence": 0.76
+    },
+    {
+      "type_id": "general_pediatric_safety",
+      "label": "综合护理安全型",
+      "dominance_rank": 999,
+      "keywords": [],
+      "fallback": true,
+      "recommended_primary_nursing_diagnosis": "有感染的危险",
+      "required_specialties": ["综合安全复核护士"],
+      "priority_rule": "未命中特定专科模板时，优先补齐护理目标、措施、评价和人工复核。",
+      "confidence": 0.55
+    }
+  ]
+}

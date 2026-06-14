@@ -1,0 +1,324 @@
+{
+  "case": {
+    "case_id": "demo-ccu-pediatric-fulminant-myocarditis",
+    "case_source": "simulated",
+    "unit": "儿科CCU",
+    "age": 8,
+    "sex": "女",
+    "weight_kg": 25,
+    "chief_complaint": "发热、乏力4天，胸闷、气促加重6小时",
+    "present_illness": "患儿4天前出现发热，最高体温39.2℃，伴乏力、食欲下降。近6小时出现胸闷、气促、面色苍白，活动后明显加重，入院急诊心电图提示频发室性早搏，肌钙蛋白升高，收入儿科CCU。",
+    "past_history": "既往体健，无先天性心脏病史，无明确药物过敏史。",
+    "family_context": "母亲陪护，家属对病情进展快表示明显担心，反复询问是否会出现心脏骤停。",
+    "symptoms": [
+      "发热",
+      "乏力",
+      "胸闷",
+      "气促",
+      "面色苍白",
+      "活动后不适加重",
+      "尿量减少"
+    ],
+    "physical_findings": [
+      "精神萎靡",
+      "口唇轻度发绀",
+      "四肢末梢稍凉",
+      "双肺底可闻及少量湿啰音",
+      "心率快，心音低钝",
+      "肝肋下2 cm"
+    ],
+    "medical_diagnoses": [
+      "暴发性心肌炎",
+      "急性心功能不全",
+      "心律失常：频发室性早搏",
+      "低氧血症"
+    ],
+    "vital_signs": {
+      "temperature": 38.8,
+      "heart_rate": 156,
+      "respiratory_rate": 36,
+      "blood_pressure": "82/48 mmHg",
+      "mean_arterial_pressure": 59,
+      "spo2": 91,
+      "capillary_refill_seconds": 4
+    },
+    "laboratory_results": {
+      "troponin_i_ng_ml": 6.8,
+      "ck_mb_ng_ml": 38,
+      "nt_pro_bnp_pg_ml": 12800,
+      "lactate_mmol_l": 3.6,
+      "potassium_mmol_l": 3.4,
+      "crp_mg_l": 28
+    },
+    "examinations": {
+      "ecg": "窦性心动过速，频发室性早搏，ST-T改变",
+      "echocardiography": "左室射血分数35%，左室收缩功能减低，少量心包积液",
+      "chest_xray": "心影增大，肺纹理增多，考虑肺淤血"
+    },
+    "current_treatment": [
+      "鼻导管吸氧3 L/min",
+      "心电监护",
+      "限制液体入量",
+      "遵医嘱使用米力农及血管活性药物",
+      "严密记录出入量",
+      "备除颤仪及抢救药品"
+    ],
+    "risk_flags": [
+      "低心排风险",
+      "恶性心律失常风险",
+      "低氧风险",
+      "液体潴留风险",
+      "休克风险",
+      "儿童",
+      "CCU"
+    ],
+    "do_not_use_for_clinical_decision": true
+  },
+  "agent_outputs": [
+    {
+      "agent": "NurseA",
+      "model": "DeepSeek",
+      "style": "主动评估型护士",
+      "diagnoses": [
+        {
+          "label": "气体交换受损",
+          "related_factors": [
+            "急性心功能不全导致肺淤血",
+            "心肌收缩功能减低"
+          ],
+          "risk_factors": [],
+          "defining_characteristics": [
+            "SpO2下降",
+            "气促",
+            "口唇轻度发绀",
+            "双肺底湿啰音"
+          ],
+          "evidence": [
+            "SpO2 91%",
+            "呼吸频率36次/分",
+            "胸片提示肺淤血",
+            "患儿诉胸闷、气促"
+          ],
+          "goals": [
+            "2小时内SpO2维持在95%以上或达到医嘱目标范围",
+            "患儿气促较前减轻，口唇发绀改善"
+          ],
+          "interventions": [
+            {
+              "text": "持续监测SpO2、呼吸频率、呼吸费力程度和口唇颜色变化",
+              "urgency": 3,
+              "vital_sign_relevance": 3,
+              "dependency": 1,
+              "complication_prevention": 2
+            },
+            {
+              "text": "遵医嘱调整氧疗方式，并观察氧疗后SpO2和呼吸状态变化",
+              "urgency": 3,
+              "vital_sign_relevance": 3,
+              "dependency": 2,
+              "complication_prevention": 2
+            }
+          ],
+          "confidence": 0.88
+        },
+        {
+          "label": "体液容量过多",
+          "related_factors": [
+            "心功能不全",
+            "液体排出减少"
+          ],
+          "risk_factors": [],
+          "defining_characteristics": [
+            "双肺底湿啰音",
+            "尿量减少",
+            "肝肋下2 cm",
+            "胸片提示肺淤血"
+          ],
+          "evidence": [
+            "家属诉近6小时尿量减少",
+            "NT-proBNP 12800 pg/mL",
+            "胸片提示肺淤血"
+          ],
+          "goals": [
+            "24小时内出入量记录完整，液体平衡逐步改善",
+            "肺部湿啰音和气促不加重"
+          ],
+          "interventions": [
+            {
+              "text": "严格记录每小时尿量和总出入量，发现尿量持续减少及时报告",
+              "urgency": 3,
+              "vital_sign_relevance": 2,
+              "dependency": 1,
+              "complication_prevention": 3
+            },
+            {
+              "text": "按医嘱限制液体入量，输液泵控制速度，避免快速扩容",
+              "urgency": 3,
+              "vital_sign_relevance": 2,
+              "dependency": 2,
+              "complication_prevention": 3
+            }
+          ],
+          "confidence": 0.81
+        },
+        {
+          "label": "活动耐受性降低",
+          "related_factors": [
+            "心肌收缩功能减低",
+            "氧供需失衡"
+          ],
+          "risk_factors": [],
+          "defining_characteristics": [
+            "活动后胸闷气促加重",
+            "心率明显增快",
+            "乏力"
+          ],
+          "evidence": [
+            "心率156次/分",
+            "患儿明显乏力",
+            "活动后不适加重"
+          ],
+          "goals": [
+            "CCU急性期减少不必要活动，护理操作集中进行",
+            "操作过程中生命体征波动可控"
+          ],
+          "interventions": [
+            {
+              "text": "急性期协助患儿卧床休息，集中护理操作以减少耗氧",
+              "urgency": 2,
+              "vital_sign_relevance": 2,
+              "dependency": 1,
+              "complication_prevention": 2
+            }
+          ],
+          "confidence": 0.74
+        }
+      ]
+    },
+    {
+      "agent": "NurseB",
+      "model": "Qwen",
+      "style": "谨慎风险筛查型护士",
+      "diagnoses": [
+        {
+          "label": "有心输出量减少的危险",
+          "related_factors": [],
+          "risk_factors": [
+            "暴发性心肌炎",
+            "左室射血分数下降",
+            "频发室性早搏",
+            "低血压",
+            "乳酸升高"
+          ],
+          "defining_characteristics": [],
+          "evidence": [
+            "左室射血分数35%",
+            "血压82/48 mmHg",
+            "毛细血管再充盈时间4秒",
+            "乳酸3.6 mmol/L",
+            "四肢末梢稍凉"
+          ],
+          "goals": [
+            "患儿平均动脉压维持在医嘱目标范围",
+            "末梢循环、意识状态和尿量无进一步恶化"
+          ],
+          "interventions": [
+            {
+              "text": "连续心电监护，重点观察频发室早、室速、心率突变和ST-T变化",
+              "urgency": 3,
+              "vital_sign_relevance": 3,
+              "dependency": 1,
+              "complication_prevention": 3
+            },
+            {
+              "text": "每15-30分钟评估血压、毛细血管再充盈、皮肤温度、意识和尿量变化",
+              "urgency": 3,
+              "vital_sign_relevance": 3,
+              "dependency": 1,
+              "complication_prevention": 3
+            },
+            {
+              "text": "确认除颤仪、抢救药品和静脉通路处于可立即使用状态",
+              "urgency": 3,
+              "vital_sign_relevance": 2,
+              "dependency": 1,
+              "complication_prevention": 3
+            }
+          ],
+          "confidence": 0.9
+        },
+        {
+          "label": "气体交换受损",
+          "related_factors": [
+            "肺淤血",
+            "心功能不全"
+          ],
+          "risk_factors": [],
+          "defining_characteristics": [
+            "SpO2 91%",
+            "呼吸频率增快",
+            "口唇轻度发绀"
+          ],
+          "evidence": [
+            "SpO2 91%",
+            "呼吸频率36次/分",
+            "双肺底湿啰音"
+          ],
+          "goals": [
+            "氧合状态稳定，SpO2达到医嘱目标"
+          ],
+          "interventions": [
+            {
+              "text": "观察氧疗效果，若SpO2持续下降或呼吸功增加，立即报告医生评估升级呼吸支持",
+              "urgency": 3,
+              "vital_sign_relevance": 3,
+              "dependency": 2,
+              "complication_prevention": 3
+            }
+          ],
+          "confidence": 0.84
+        },
+        {
+          "label": "有体液容量平衡受损的危险",
+          "related_factors": [],
+          "risk_factors": [
+            "心功能不全",
+            "血管活性药物使用",
+            "液体限制治疗",
+            "尿量减少"
+          ],
+          "defining_characteristics": [],
+          "evidence": [
+            "尿量减少",
+            "限制液体入量",
+            "NT-proBNP升高"
+          ],
+          "goals": [
+            "维持出入量动态平衡，避免液体过负荷或容量不足"
+          ],
+          "interventions": [
+            {
+              "text": "建立出入量动态趋势表，交接班时重点交接尿量、输液速度和体重变化",
+              "urgency": 2,
+              "vital_sign_relevance": 2,
+              "dependency": 1,
+              "complication_prevention": 2
+            }
+          ],
+          "confidence": 0.78
+        }
+      ]
+    }
+  ],
+  "expected_suite_checks": {
+    "primary_nursing_diagnosis": "有心输出量减少的危险",
+    "required_specialties": ["儿科专科护士", "心血管/CCU专科护士", "呼吸支持专科护士"],
+    "expected_case_types": ["cardiac_ccu_low_output", "respiratory_oxygenation_risk"],
+    "expected_dominant_case_type": "cardiac_ccu_low_output",
+    "expected_complexity_tier": "critical",
+    "expected_arbitration_intensity": "enhanced",
+    "expected_min_teaching_score": 95,
+    "forbidden_case_types": ["asthma_respiratory_distress", "dka_metabolic_dehydration", "neonatal_jaundice", "neurologic_seizure_emergency"],
+    "min_final_diagnosis_count": 5
+  }
+}

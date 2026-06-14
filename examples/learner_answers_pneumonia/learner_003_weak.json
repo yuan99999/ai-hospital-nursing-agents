@@ -1,0 +1,24 @@
+{
+  "learner_id": "learner-003-weak",
+  "case_id": "demo-pediatric-pneumonia",
+  "answer_source": "simulated_learner_answer",
+  "answers": [
+    {
+      "diagnosis": "体温过高",
+      "priority_rank": 1,
+      "evidence": ["发热"],
+      "related_or_risk_factors": ["感染"],
+      "goals": ["退热"],
+      "interventions": ["测体温"],
+      "evaluation": []
+    },
+    {
+      "diagnosis": "知识缺乏",
+      "priority_rank": 2,
+      "evidence": ["家属不了解疾病"],
+      "goals": ["家属了解肺炎"],
+      "interventions": ["健康宣教"],
+      "evaluation": []
+    }
+  ]
+}

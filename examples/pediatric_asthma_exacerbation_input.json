@@ -1,0 +1,72 @@
+{
+  "case": {
+    "case_id": "demo-pediatric-asthma-exacerbation",
+    "case_source": "simulated",
+    "unit": "儿科急诊",
+    "age": 7,
+    "sex": "男",
+    "chief_complaint": "喘息、咳嗽1天，气促加重2小时",
+    "present_illness": "患儿既往有喘息发作史，今日接触冷空气后出现咳嗽、喘息，近2小时气促加重，说话断续，收入儿科急诊观察。",
+    "symptoms": ["喘息", "咳嗽", "气促", "胸闷", "说话断续"],
+    "physical_findings": ["三凹征阳性", "双肺广泛哮鸣音", "呼气相延长", "烦躁不安"],
+    "medical_diagnoses": ["支气管哮喘急性发作", "低氧血症"],
+    "vital_signs": {
+      "temperature": 37.2,
+      "heart_rate": 142,
+      "respiratory_rate": 42,
+      "spo2": 90
+    },
+    "current_treatment": ["氧疗", "雾化吸入支气管舒张剂", "遵医嘱使用糖皮质激素", "持续脉搏氧监测"],
+    "risk_flags": ["低氧风险", "呼吸衰竭风险", "儿童", "急诊"],
+    "do_not_use_for_clinical_decision": true
+  },
+  "agent_outputs": [
+    {
+      "agent": "NurseA",
+      "model": "DeepSeek",
+      "diagnoses": [
+        {
+          "label": "气体交换受损",
+          "related_factors": ["支气管痉挛", "气道阻塞"],
+          "risk_factors": [],
+          "defining_characteristics": ["SpO2下降", "气促", "三凹征"],
+          "evidence": ["SpO2 90%", "呼吸频率42次/分", "双肺广泛哮鸣音"],
+          "goals": ["1小时内SpO2达到医嘱目标范围，呼吸费力较前减轻"],
+          "interventions": [
+            {"text": "持续监测SpO2、呼吸频率、三凹征和喘鸣变化", "urgency": 3, "vital_sign_relevance": 3, "dependency": 1, "complication_prevention": 3}
+          ],
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "agent": "NurseB",
+      "model": "Qwen",
+      "diagnoses": [
+        {
+          "label": "低效呼吸型态",
+          "related_factors": ["气道反应性增高", "呼气受限"],
+          "risk_factors": [],
+          "defining_characteristics": ["呼气相延长", "说话断续", "三凹征阳性"],
+          "evidence": ["呼吸频率42次/分", "烦躁不安", "呼气相延长"],
+          "goals": ["雾化治疗后呼吸费力不加重，能较完整表达短句"],
+          "interventions": [
+            {"text": "协助患儿取舒适体位，观察雾化治疗前后呼吸功变化", "urgency": 3, "vital_sign_relevance": 3, "dependency": 1, "complication_prevention": 2}
+          ],
+          "confidence": 0.82
+        }
+      ]
+    }
+  ],
+  "expected_suite_checks": {
+    "primary_nursing_diagnosis": "气体交换受损",
+    "required_specialties": ["儿科专科护士", "呼吸支持专科护士", "用药安全专科护士"],
+    "expected_case_types": ["asthma_respiratory_distress"],
+    "expected_dominant_case_type": "asthma_respiratory_distress",
+    "expected_complexity_tier": "high",
+    "expected_arbitration_intensity": "enhanced",
+    "expected_min_teaching_score": 95,
+    "forbidden_case_types": ["cardiac_ccu_low_output", "dka_metabolic_dehydration", "neonatal_jaundice", "neurologic_seizure_emergency"],
+    "min_final_diagnosis_count": 3
+  }
+}

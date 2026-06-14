@@ -1,0 +1,36 @@
+{
+  "learner_id": "learner-002-strong",
+  "case_id": "demo-pediatric-pneumonia",
+  "answer_source": "simulated_learner_answer",
+  "answers": [
+    {
+      "diagnosis": "气体交换受损",
+      "priority_rank": 1,
+      "evidence": ["SpO2 92%", "呼吸频率34次/分", "气促"],
+      "related_or_risk_factors": ["肺部感染", "通气换气功能改变"],
+      "priority_rationale": "低氧和气促直接影响患儿安全，应优先处理。",
+      "goals": ["1小时内SpO2达到医嘱目标范围", "气促较前减轻"],
+      "interventions": ["持续监测SpO2和呼吸频率", "遵医嘱给予氧疗并观察反应", "记录呼吸费力和口唇颜色变化"],
+      "evaluation": ["1小时复评SpO2和呼吸费力", "未达标时报告医生并升级氧疗评估"]
+    },
+    {
+      "diagnosis": "体温过高",
+      "priority_rank": 2,
+      "evidence": ["体温39.1℃", "发热3天"],
+      "related_or_risk_factors": ["肺部感染"],
+      "goals": ["4小时内体温下降或达到医嘱目标"],
+      "interventions": ["监测体温变化", "遵医嘱退热处理", "观察寒战、皮疹和精神反应"],
+      "evaluation": ["4小时复评体温和精神状态"]
+    },
+    {
+      "diagnosis": "活动耐受性降低",
+      "priority_rank": 3,
+      "evidence": ["发热", "气促", "心率128次/分"],
+      "related_or_risk_factors": ["氧供需失衡", "急性感染"],
+      "goals": ["急性期活动后气促不加重"],
+      "interventions": ["协助休息并集中护理操作", "观察活动后心率和呼吸变化"],
+      "evaluation": ["本班复评活动耐受情况，未达标时减少刺激并报告"]
+    }
+  ],
+  "do_not_use_for_clinical_decision": true
+}

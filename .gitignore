@@ -1,0 +1,30 @@
+.DS_Store
+.env
+__pycache__/
+*.pyc
+*.log
+*.tmp
+.pytest_cache/
+.mypy_cache/
+
+# 默认保护私有/版权/敏感材料。个人私有仓库如需保留，可自行调整。
+ai-hospital-nursing-agents/assets/private/
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.pdf
+
+# 运行产物：可由 examples/*_input.json 和脚本重新生成。
+examples/**/*_report.json
+examples/**/*_report_current.json
+examples/**/*_iteration_log.json
+examples/**/*_feedback.json
+examples/**/*_summary.json
+examples/**/*_calibration.json
+examples/**/*_ranking.csv
+examples/**/*_calibration.csv
+examples/**/suite_outputs/
+examples/**/rendered_*/
+examples/**/contact_sheet.*
+examples/**/page-*.png

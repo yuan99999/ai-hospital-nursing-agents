@@ -1,0 +1,78 @@
+{
+  "case": {
+    "case_id": "demo-pediatric-pneumonia",
+    "age": 6,
+    "sex": "男",
+    "chief_complaint": "发热、咳嗽3天，伴气促",
+    "symptoms": ["发热", "咳嗽", "气促"],
+    "medical_diagnoses": ["肺炎"],
+    "vital_signs": {
+      "temperature": 39.1,
+      "spo2": 92,
+      "heart_rate": 128,
+      "respiratory_rate": 34
+    },
+    "risk_flags": ["低氧风险", "儿童"]
+  },
+  "agent_outputs": [
+    {
+      "agent": "NurseA",
+      "model": "DeepSeek",
+      "diagnoses": [
+        {
+          "label": "气体交换受损",
+          "related_factors": ["肺部感染"],
+          "risk_factors": [],
+          "defining_characteristics": ["SpO2下降", "气促"],
+          "evidence": ["SpO2 92%", "呼吸频率34次/分"],
+          "goals": ["患儿氧饱和度维持在95%以上"],
+          "interventions": [
+            {
+              "text": "持续监测SpO2和呼吸频率",
+              "urgency": 3,
+              "vital_sign_relevance": 3,
+              "dependency": 1,
+              "complication_prevention": 2
+            }
+          ],
+          "confidence": 0.86
+        }
+      ]
+    },
+    {
+      "agent": "NurseB",
+      "model": "Qwen",
+      "diagnoses": [
+        {
+          "label": "气体交换受损",
+          "related_factors": ["通气/换气功能改变"],
+          "risk_factors": [],
+          "defining_characteristics": ["低氧饱和度"],
+          "evidence": ["SpO2 92%"],
+          "goals": ["呼吸状态改善"],
+          "interventions": [
+            {
+              "text": "遵医嘱给予氧疗并观察反应",
+              "urgency": 3,
+              "vital_sign_relevance": 3,
+              "dependency": 2,
+              "complication_prevention": 2
+            }
+          ],
+          "confidence": 0.78
+        }
+      ]
+    }
+  ],
+  "expected_suite_checks": {
+    "primary_nursing_diagnosis": "气体交换受损",
+    "required_specialties": ["儿科专科护士", "呼吸支持专科护士", "感染/发热管理专科护士"],
+    "expected_case_types": ["respiratory_oxygenation_risk", "infection_fever"],
+    "expected_dominant_case_type": "respiratory_oxygenation_risk",
+    "expected_complexity_tier": "moderate",
+    "expected_arbitration_intensity": "standard",
+    "expected_min_teaching_score": 95,
+    "forbidden_case_types": ["asthma_respiratory_distress", "cardiac_ccu_low_output", "dka_metabolic_dehydration", "neonatal_jaundice", "neurologic_seizure_emergency"],
+    "min_final_diagnosis_count": 3
+  }
+}

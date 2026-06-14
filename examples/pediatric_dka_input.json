@@ -1,0 +1,80 @@
+{
+  "case": {
+    "case_id": "demo-pediatric-dka",
+    "case_source": "simulated",
+    "unit": "儿科急诊",
+    "age": 10,
+    "sex": "女",
+    "chief_complaint": "多饮多尿1周，呕吐、嗜睡半天",
+    "present_illness": "患儿近1周多饮、多尿、体重下降，半天前出现呕吐、腹痛、嗜睡，急诊血糖升高，尿酮阳性，考虑糖尿病酮症酸中毒。",
+    "symptoms": ["多饮", "多尿", "呕吐", "腹痛", "嗜睡", "口渴"],
+    "physical_findings": ["皮肤黏膜干燥", "眼窝稍凹", "呼吸深大", "精神反应差"],
+    "medical_diagnoses": ["糖尿病酮症酸中毒", "中度脱水", "代谢性酸中毒"],
+    "vital_signs": {
+      "temperature": 36.8,
+      "heart_rate": 136,
+      "respiratory_rate": 32,
+      "blood_pressure": "90/55 mmHg",
+      "spo2": 98
+    },
+    "laboratory_results": {
+      "blood_glucose_mmol_l": 26.4,
+      "ph": 7.18,
+      "bicarbonate_mmol_l": 9,
+      "potassium_mmol_l": 3.2,
+      "urine_ketone": "+++"
+    },
+    "current_treatment": ["建立静脉通路", "遵医嘱补液", "胰岛素泵治疗准备", "监测血糖和电解质"],
+    "risk_flags": ["脱水风险", "低钾风险", "脑水肿风险", "儿童", "急诊"],
+    "do_not_use_for_clinical_decision": true
+  },
+  "agent_outputs": [
+    {
+      "agent": "NurseA",
+      "model": "DeepSeek",
+      "diagnoses": [
+        {
+          "label": "体液不足",
+          "related_factors": ["高血糖导致渗透性利尿", "呕吐"],
+          "risk_factors": [],
+          "defining_characteristics": ["口渴", "皮肤黏膜干燥", "心率增快"],
+          "evidence": ["多饮多尿", "心率136次/分", "皮肤黏膜干燥"],
+          "goals": ["补液过程中循环状态逐步稳定，脱水体征不加重"],
+          "interventions": [
+            {"text": "严密记录出入量、尿量、心率、血压和精神状态变化", "urgency": 3, "vital_sign_relevance": 3, "dependency": 1, "complication_prevention": 3}
+          ],
+          "confidence": 0.86
+        }
+      ]
+    },
+    {
+      "agent": "NurseB",
+      "model": "Qwen",
+      "diagnoses": [
+        {
+          "label": "有电解质失衡的危险",
+          "related_factors": [],
+          "risk_factors": ["DKA治疗过程中胰岛素使用", "低钾", "呕吐"],
+          "defining_characteristics": [],
+          "evidence": ["血钾3.2 mmol/L", "准备胰岛素泵治疗", "呕吐"],
+          "goals": ["治疗过程中电解质变化及时复核，无心律异常加重"],
+          "interventions": [
+            {"text": "按医嘱复查血糖、电解质和血气，关注低钾相关心律风险", "urgency": 3, "vital_sign_relevance": 2, "dependency": 2, "complication_prevention": 3}
+          ],
+          "confidence": 0.82
+        }
+      ]
+    }
+  ],
+  "expected_suite_checks": {
+    "primary_nursing_diagnosis": "体液不足",
+    "required_specialties": ["儿科专科护士", "内分泌/代谢专科护士", "液体管理专科护士"],
+    "expected_case_types": ["dka_metabolic_dehydration"],
+    "expected_dominant_case_type": "dka_metabolic_dehydration",
+    "expected_complexity_tier": "high",
+    "expected_arbitration_intensity": "enhanced",
+    "expected_min_teaching_score": 95,
+    "forbidden_case_types": ["asthma_respiratory_distress", "cardiac_ccu_low_output", "neonatal_jaundice", "neurologic_seizure_emergency", "respiratory_oxygenation_risk"],
+    "min_final_diagnosis_count": 3
+  }
+}

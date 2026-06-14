@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI医院护理多Agent"
+  short_description: "围绕AI医院专利架构进行护理诊断、多Agent协作、教学评分和平台优化。"
+  default_prompt: "使用 $ai-hospital-nursing-agents，按专利六层架构和S1-S11流程，优化我的AI医院平台、护理诊断、多Agent协作、NANDA核对、案例生成、教学评分或运行结果整理。"
